@@ -1,0 +1,13 @@
+.env
+.DS_Store
+work/
+outputs/
+__pycache__/
+*.py[cod]
+
+config/*
+!config/.gitkeep
+output/*
+!output/.gitkeep
+logs/*
+!logs/.gitkeep

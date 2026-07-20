@@ -1,0 +1,15 @@
+services:
+  xray:
+    image: ghcr.io/xtls/xray-core:latest
+    container_name: xray
+    network_mode: host
+    restart: unless-stopped
+    command: ["run", "-config", "/etc/xray/config.json"]
+    volumes:
+      - ./config/config.json:/etc/xray/config.json:ro
+      - ./logs:/var/log/xray
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
